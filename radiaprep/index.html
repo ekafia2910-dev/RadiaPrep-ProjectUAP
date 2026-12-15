@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadiaPrep - Pra-Pemrosesan Citra Rontgen</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>RadiaPrep</h1>
+  <p>Pra-pemrosesan citra rontgen untuk memperjelas tulang dan jaringan. Hanya untuk edukasi, bukan alat diagnosis medis.</p>
+</header>
+<main>
+<aside id="panel">
+  <label class="file">Unggah citra (PNG/JPG/JPEG)<input type="file" id="file" accept="image/png,image/jpeg"></label>
+  <select id="samples" aria-label="Pilih citra contoh">
+    <option value="">Pilih citra contoh...</option>
+    <option value="dada_pa_cdc17298.jpg">Rontgen dada PA</option>
+    <option value="lutut_ap_cc0.jpg">Rontgen lutut</option>
+    <option value="tangan_oblik_cc0.jpg">Rontgen tangan (oblik)</option>
+    <option value="tangan_dorsoplantar_cc0.jpg">Rontgen tangan (dorsoplantar)</option>
+    <option value="kaki_dorsoplantar_cc0.jpg">Rontgen kaki</option>
+    <option value="kaki_gelap_demo.jpg">Rontgen kaki (gelap, demo)</option>
+    <option value="darah_cdc5864.jpg">Apusan darah 1</option>
+    <option value="darah_cdc5865.jpg">Apusan darah 2</option>
+  </select>
+  <button id="sample">Buat citra sintetis</button>
+  <button id="noise">Tambah noise salt &amp; pepper</button>
+
+  <fieldset><legend><input type="checkbox" id="onMedian" checked> Median filter 3x3</legend>
+    <select id="denoise"><option value="median">Median</option><option value="mean">Mean (pembanding)</option></select>
+  </fieldset>
+
+  <fieldset><legend><input type="checkbox" id="onGamma" checked> Gamma correction</legend>
+    <input type="range" id="gamma" min="0.2" max="3" step="0.05" value="0.7"><output id="gammaV">0.70</output>
+  </fieldset>
+
+  <fieldset><legend>Peningkatan kontras</legend>
+    <label><input type="radio" name="enh" value="none"> Tidak ada</label>
+    <label><input type="radio" name="enh" value="stretch"> Contrast stretching</label>
+    <label><input type="radio" name="enh" value="eq" checked> Histogram equalization</label>
+  </fieldset>
+
+  <fieldset><legend>Deteksi tepi</legend>
+    <select id="edge"><option value="none">Tidak ada</option><option value="sobel">Sobel</option><option value="lap">Laplacian</option></select>
+    <label><input type="checkbox" id="overlay" checked> Tumpuk tepi di atas citra</label>
+    <input type="range" id="edgeT" min="5" max="250" value="60"><output id="edgeTV">60</output>
+  </fieldset>
+
+  <button id="reset">Reset</button>
+  <button id="download">Unduh hasil (PNG)</button>
+</aside>
+<section id="view">
+  <div class="pair">
+    <figure><figcaption>Citra asli</figcaption><canvas id="cOrig"></canvas></figure>
+    <figure><figcaption>Citra hasil</figcaption><canvas id="cOut"></canvas></figure>
+  </div>
+  <div class="pair">
+    <figure><figcaption>Histogram asli</figcaption><canvas id="hOrig" width="256" height="120"></canvas></figure>
+    <figure><figcaption>Histogram hasil</figcaption><canvas id="hOut" width="256" height="120"></canvas></figure>
+  </div>
+  <div class="pair">
+    <pre id="stats">Unggah citra atau pilih citra contoh.</pre>
+    <pre id="kernel"></pre>
+  </div>
+</section>
+</main>
+<script src="js/utils.js"></script>
+<script src="js/enhance.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/edge.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
